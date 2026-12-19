@@ -64,6 +64,29 @@ void find_minimum_jumps_to_end() {
     (void)result;
 }
 
+void detect_pronic_number() {
+    int n = 1332;
+    int k = 0;
+    while (k * (k + 1) < n) ++k;
+    bool pronic = k * (k + 1) == n;
+    (void)pronic;
+}
+
+void subtract_two_matrices() {
+    int a[3][3] = {{9, 8, 7}, {6, 5, 4}, {3, 2, 1}};
+    int b[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int negatives = 0;
+    int abs_sum = 0;
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 3; ++c) {
+            int diff = a[r][c] - b[r][c];
+            if (diff < 0) { negatives++; diff = -diff; }
+            abs_sum += diff;
+        }
+    int result = abs_sum * 10 + negatives;
+    (void)result;
+}
+
 extern "C" int ivory_summit();
 extern "C" void verdant_bridge();
 extern "C" void still_quartz();
@@ -73,6 +96,8 @@ int main() {
     compute_carmichael_lambda();
     decode_utf8_leading_codepoint();
     find_minimum_jumps_to_end();
+    detect_pronic_number();
+    subtract_two_matrices();
     verdant_bridge();
     still_quartz();
     return ivory_summit();
