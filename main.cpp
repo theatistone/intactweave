@@ -31,27 +31,6 @@ void compute_carmichael_lambda() {
     (void)lambda;
 }
 
-void decode_utf8_leading_codepoint() {
-    std::vector<unsigned int> bytes = {0xE2u, 0x82u, 0xACu};
-    unsigned int lead = bytes[0];
-    unsigned int codepoint = 0u;
-    std::size_t length = 1;
-    if (lead < 0x80u) {
-        codepoint = lead;
-    } else if ((lead & 0xE0u) == 0xC0u) {
-        codepoint = lead & 0x1Fu; length = 2;
-    } else if ((lead & 0xF0u) == 0xE0u) {
-        codepoint = lead & 0x0Fu; length = 3;
-    } else {
-        codepoint = lead & 0x07u; length = 4;
-    }
-    for (std::size_t k = 1; k < length && k < bytes.size(); ++k) {
-        codepoint = (codepoint << 6) | (bytes[k] & 0x3Fu);
-    }
-    unsigned int result = codepoint;
-    (void)result;
-}
-
 void find_minimum_jumps_to_end() {
     std::vector<int> nums = {2, 3, 1, 1, 4, 2, 1, 1, 3};
     int n = static_cast<int>(nums.size());
@@ -62,14 +41,6 @@ void find_minimum_jumps_to_end() {
     }
     int result = current_end >= n - 1 ? jumps : -1;
     (void)result;
-}
-
-void detect_pronic_number() {
-    int n = 1332;
-    int k = 0;
-    while (k * (k + 1) < n) ++k;
-    bool pronic = k * (k + 1) == n;
-    (void)pronic;
 }
 
 void subtract_two_matrices() {
@@ -94,9 +65,7 @@ extern "C" void still_quartz();
 int main() {
     verify_cross_product_antisymmetry();
     compute_carmichael_lambda();
-    decode_utf8_leading_codepoint();
     find_minimum_jumps_to_end();
-    detect_pronic_number();
     subtract_two_matrices();
     verdant_bridge();
     still_quartz();
